@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beautiful Single-File Website | BrightWave Studio</title>
+  <marquee>Made By Vishwa_Chamikara</marquee>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.6);
+      --accent1: #7c3aed; 
+      --accent2: #06b6d4; 
+      --glass: rgba(255,255,255,0.06);
+      --accent3: #f59e0b; 
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(6,182,212,0.08), transparent 12%),
+                  var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+    }
+
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;box-shadow:0 6px 20px rgba(12,18,30,0.6)}
+    .brand h1{font-size:18px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:white}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:28px;border-radius:16px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-size:13px;margin-bottom:12px}
+    h2{margin:0 0 12px 0;font-size:34px;line-height:1.02}
+    p.lead{color:var(--muted);margin:0 0 20px}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 6px 18px rgba(7,12,30,0.6)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .stats{display:flex;flex-direction:column;gap:12px}
+    .stat{background:var(--card);padding:16px;border-radius:12px}
+    .stat strong{display:block;font-size:20px}
+    .stat span{color:var(--muted);font-size:13px}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+    .feature{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px}
+    .feature h3{margin:0 0 8px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px}
+    .tile{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);height:120px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Testimonials */
+    .testimonials{margin-bottom:36px}
+    .testimonials h3{text-align:center;margin-bottom:16px}
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .test-card{background:var(--card);padding:20px;border-radius:12px}
+    .test-card p{font-size:14px;color:var(--muted)}
+    .test-card strong{display:block;margin-top:8px;color:var(--accent3)}
+
+    /* Pricing */
+    .pricing{margin-bottom:36px}
+    .pricing h3{text-align:center;margin-bottom:16px}
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .plan{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:24px;border-radius:12px;text-align:center}
+    .plan h4{margin:0 0 10px}
+    .plan .price{font-size:26px;font-weight:800;margin-bottom:10px}
+    .plan ul{list-style:none;padding:0;color:var(--muted);font-size:14px;line-height:1.8}
+    .plan button{margin-top:12px}
+
+    .contact{display:grid;grid-template-columns:1fr 380px;gap:24px}
+    .contact form{background:var(--card);padding:18px;border-radius:12px}
+    label{font-size:13px;margin-bottom:6px;display:block}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:white}
+    textarea{min-height:120px}
+    .footer{margin-top:36px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+      .test-grid, .plans{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:520px){
+      body{padding:18px}
+      h2{font-size:26px}
+      .features, .gallery, .test-grid, .plans{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">BW</div>
+        <div>
+          <h1>BrightWave Studio</h1>
+          <div style="color:var(--muted);font-size:12px">Design • Build • Launch</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Modern • Fast • Responsive</div>
+        <h2>Beautiful websites that feel alive.</h2>
+        <p class="lead">Crafted layouts, elegant typography, and smooth gradients. BrightWave helps you launch your online presence in style.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="scrollToSection('contact')">Get started</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('pricing')">View pricing</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="stats">
+          <div class="stat"><strong>150+</strong><span>Websites launched</span></div>
+          <div class="stat"><strong>10k+</strong><span>Lines of custom code</span></div>
+          <div class="stat"><strong>100%</strong><span>Client satisfaction</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="features">
+      <div class="feature">
+        <h3>Pixel-perfect</h3>
+        <p>Meticulous attention to detail and seamless design.</p>
+      </div>
+      <div class="feature">
+        <h3>Optimized</h3>
+        <p>Lightning-fast performance for all devices.</p>
+      </div>
+      <div class="feature">
+        <h3>Responsive</h3>
+        <p>Looks great on every screen size.</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <div class="tile">Project A</div>
+      <div class="tile">Project B</div>
+      <div class="tile">Project C</div>
+      <div class="tile">Project D</div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+      <h3>What our clients say</h3>
+      <div class="test-grid">
+        <div class="test-card"><p>“Absolutely stunning work! My site looks incredible.”</p><strong>– ella.N</strong></div>
+        <div class="test-card"><p>“They delivered fast and exceeded my expectations.”</p><strong>–sam.L</strong></div>
+        <div class="test-card"><p>“The best design studio I've ever worked with.”</p><strong>– John D.</strong></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h3>Simple pricing for everyone</h3>
+      <div class="plans">
+        <div class="plan">
+          <h4>Starter</h4>
+          <div class="price">$99</div>
+          <ul>
+            <li>1-page website</li>
+            <li>Responsive design</li>
+            <li>Basic support</li>
+          </ul>
+          <button class="btn btn-primary">Choose plan</button>
+        </div>
+        <div class="plan" style="border:2px solid var(--accent1)">
+          <h4>Pro</h4>
+          <div class="price">$249</div>
+          <ul>
+            <li>5-page website</li>
+            <li>Custom branding</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn-primary">Choose plan</button>
+        </div>
+        <div class="plan">
+          <h4>Business</h4>
+          <div class="price">$499</div>
+          <ul>
+            <li>10+ pages</li>
+            <li>SEO optimized</li>
+            <li>Dedicated manager</li>
+          </ul>
+          <button class="btn btn-primary">Choose plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <h3 style="margin-top:0">Let's build something together</h3>
+        <p style="color:var(--muted)">Reach out for a free consultation or quote.</p>
+      </div>
+      <form onsubmit="event.preventDefault();alert('Thanks — demo only!');">
+        <label for="name">Name</label>
+        <input id="name" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell me about your project..."></textarea>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end">
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="footer">© <span id=></span>Thank You For Use My Website</div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
